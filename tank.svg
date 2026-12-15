@@ -1,378 +1,170 @@
-<svg xmlns="http://w3.org" viewBox="0 0 460 220" width="460" height="220">
+<svg xmlns="http://w3.org/2000/svg" viewBox="0 0 460 220" width="460" height="220">
   <defs>
-    <linearGradient id="waterlineStoryGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="var(--surface-rim)" stop-opacity="0.92" />
-      <stop offset="35%" stop-color="var(--surface-rim)" stop-opacity="0.35" />
-      <stop offset="55%" stop-color="var(--surface-rim)" stop-opacity="0.96" />
-      <stop offset="80%" stop-color="var(--surface-dark-rim)" stop-opacity="0.75" />
-      <stop offset="100%" stop-color="var(--surface-rim)" stop-opacity="0.95" />
+    <style>
+      .t-wrap {
+        --bg-a: #ebf8ff;
+        --bg-b: #cdecfc;
+        --border-col: #badcf5;
+        --rim-col: #ffffff;
+        --liq-a: #e0f5fe;
+        --liq-b: #9bd6f0;
+        --wave-hi: #ffffff;
+        --wave-lo: #6cb4d8;
+        --txt-col: #162238;
+        --orb-a: #a5ebff;
+        --orb-b: #fbcfe8;
+        --caustic-col: #ffffff;
+      }
+      @media (prefers-color-scheme: dark) {
+        .t-wrap {
+          --bg-a: #0f172a;
+          --bg-b: #16284c;
+          --border-col: #7dd3fc;
+          --rim-col: #bae6fd;
+          --liq-a: #0c2340;
+          --liq-b: #134674;
+          --wave-hi: #7dd3fc;
+          --wave-lo: #2dd4bf;
+          --txt-col: #f1f5f9;
+          --orb-a: #38bdf8;
+          --orb-b: #c084fc;
+          --caustic-col: #00f0ff;
+        }
+      }
+      .t-font {
+        font-family: ui-monospace, SFMono-Regular, "SF Pro Text", "PingFang TC", monospace;
+        font-size: 15px;
+        font-weight: 600;
+        fill: var(--txt-col);
+      }
+      .t-micro {
+        font-family: ui-monospace, monospace;
+        font-size: 11px;
+        fill: var(--txt-col);
+      }
+    </style>
+
+    <linearGradient id="tankGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="var(--bg-a)" stop-opacity="0.88" />
+      <stop offset="100%" stop-color="var(--bg-b)" stop-opacity="0.78" />
     </linearGradient>
+
+    <linearGradient id="liqGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="var(--liq-a)" stop-opacity="0.58" />
+      <stop offset="100%" stop-color="var(--liq-b)" stop-opacity="0.85" />
+    </linearGradient>
+
+    <radialGradient id="orbGrad" cx="32%" cy="28%" r="68%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95" />
+      <stop offset="48%" stop-color="var(--orb-a)" stop-opacity="0.45" />
+      <stop offset="85%" stop-color="var(--orb-b)" stop-opacity="0.52" />
+      <stop offset="100%" stop-color="var(--rim-col)" stop-opacity="0.85" />
+    </radialGradient>
+
+    <clipPath id="innerClip">
+      <rect x="15" y="15" width="430" height="190" rx="22" ry="22" />
+    </clipPath>
+
+    <clipPath id="typeClip1">
+      <rect x="92" y="95" width="0" height="32">
+        <animate attributeName="width" dur="18s" repeatCount="indefinite"
+          values="0; 0; 260; 260; 0; 0"
+          keyTimes="0; 0.08; 0.18; 0.24; 0.27; 1" />
+      </rect>
+    </clipPath>
+
+    <clipPath id="typeClip2">
+      <rect x="104" y="85" width="0" height="32">
+        <animate attributeName="width" dur="18s" repeatCount="indefinite"
+          values="0; 0; 270; 270; 0; 0"
+          keyTimes="0; 0.38; 0.49; 0.55; 0.58; 1" />
+      </rect>
+    </clipPath>
+
+    <clipPath id="typeClip3">
+      <rect x="75" y="106" width="0" height="32">
+        <animate attributeName="width" dur="18s" repeatCount="indefinite"
+          values="0; 0; 310; 310; 0; 0"
+          keyTimes="0; 0.65; 0.76; 0.88; 0.95; 1" />
+      </rect>
+    </clipPath>
   </defs>
 
-  <foreignObject width="100%" height="100%">
-    <div xmlns="http://w3.org" class="root-wrap">
-      <style>
-        .root-wrap {
-          --celestial-spec: rgba(255, 255, 255, 0.98);
-          --celestial-glow: rgba(186, 230, 253, 0.65);
-          --surface-rim: rgba(255, 255, 255, 0.98);
-          --surface-dark-rim: rgba(90, 158, 194, 0.54);
-          --bubble-rim-edge: rgba(90, 118, 140, 0.44);
-          --cmy-cyan: rgba(165, 235, 255, 0.52);
-          --cmy-magenta: rgba(251, 207, 232, 0.48);
-          --cmy-yellow: rgba(254, 249, 195, 0.42);
-          --liq-top: rgba(224, 245, 254, 0.46);
-          --liq-bot: rgba(176, 224, 244, 0.68);
-          --liq-mint: rgba(204, 251, 241, 0.42);
-          --caustic-net: rgba(255, 255, 255, 0.88);
-          --gl-txt: #162238;
-          --gl-txt-shadow: rgba(255, 255, 255, 0.85);
-          --gl-border: rgba(186, 220, 245, 0.9);
-          --gl-tank-grad: linear-gradient(155deg, rgba(235, 248, 255, 0.65) 0%, rgba(205, 236, 252, 0.55) 100%);
-          --gl-inset-rim: rgba(255, 255, 255, 0.98);
-          --gl-inset-crease: rgba(90, 118, 140, 0.25);
+  <g class="t-wrap">
+    <rect x="10" y="10" width="440" height="200" rx="28" ry="28" fill="url(#tankGrad)" stroke="var(--border-col)" stroke-width="1.5" />
 
-          width: 460px;
-          height: 220px;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          font-family: ui-monospace, SFMono-Regular, "SF Pro Text", "PingFang TC", monospace;
-          box-sizing: border-box;
-        }
+    <g clip-path="url(#innerClip)">
+      <g>
+        <animateTransform attributeName="transform" type="translate" dur="18s" repeatCount="indefinite"
+          values="0 135; 0 135; 0 105; 0 105; 0 78; 0 78; 0 55; 0 55; 0 135"
+          keyTimes="0; 0.05; 0.25; 0.35; 0.58; 0.68; 0.85; 0.94; 1" />
 
-        @media (prefers-color-scheme: dark) {
-          .root-wrap {
-            --celestial-spec: rgba(224, 242, 254, 0.94);
-            --celestial-glow: rgba(77, 238, 234, 0.38);
-            --surface-rim: rgba(255, 255, 255, 0.94);
-            --surface-dark-rim: rgba(77, 238, 234, 0.48);
-            --bubble-rim-edge: rgba(224, 242, 254, 0.52);
-            --cmy-cyan: rgba(56, 189, 248, 0.36);
-            --cmy-magenta: rgba(192, 132, 252, 0.28);
-            --cmy-yellow: rgba(226, 232, 240, 0.16);
-            --liq-top: rgba(10, 25, 47, 0.58);
-            --liq-bot: rgba(17, 58, 93, 0.78);
-            --liq-mint: rgba(77, 238, 234, 0.22);
-            --caustic-net: rgba(0, 240, 255, 0.62);
-            --gl-txt: #f1f5f9;
-            --gl-txt-shadow: rgba(0, 0, 0, 0.85);
-            --gl-border: rgba(186, 230, 253, 0.45);
-            --gl-tank-grad: linear-gradient(155deg, rgba(15, 23, 42, 0.88) 0%, rgba(17, 36, 66, 0.82) 100%);
-            --gl-inset-rim: rgba(186, 230, 253, 0.48);
-            --gl-inset-crease: rgba(0, 0, 0, 0.85);
-          }
-        }
+        <g>
+          <animateTransform attributeName="transform" type="translate" dur="4.2s" repeatCount="indefinite"
+            values="0 0; -220 0" />
+          <path d="M 0 8 Q 55 0 110 8 T 220 8 T 330 8 T 440 8 T 550 8 T 660 8 L 660 220 L 0 220 Z" fill="url(#liqGrad)" />
+          <path d="M 0 8 Q 55 0 110 8 T 220 8 T 330 8 T 440 8 T 550 8 T 660 8" fill="none" stroke="var(--wave-hi)" stroke-width="1.8" opacity="0.9" />
+          <path d="M 0 11 Q 55 3 110 11 T 220 11 T 330 11 T 440 11 T 550 11 T 660 11" fill="none" stroke="var(--wave-lo)" stroke-width="1" opacity="0.6" />
+        </g>
+      </g>
 
-        .tank-frame {
-          position: relative;
-          width: 440px;
-          height: 200px;
-          border-radius: 28px;
-          background: var(--gl-tank-grad);
-          border: 1.5px solid var(--gl-border);
-          box-shadow: 0 8px 24px rgba(30, 58, 95, 0.12);
-          overflow: hidden;
-          box-sizing: border-box;
-        }
+      <ellipse cx="140" cy="195" rx="52" ry="8" fill="var(--caustic-col)" opacity="0.35">
+        <animate attributeName="rx" values="46; 60; 46" dur="4s" repeatCount="indefinite" />
+        <animate attributeName="opacity" values="0.22; 0.48; 0.22" dur="4s" repeatCount="indefinite" />
+      </ellipse>
+      <ellipse cx="290" cy="196" rx="64" ry="9" fill="var(--caustic-col)" opacity="0.35">
+        <animate attributeName="rx" values="68; 50; 68" dur="4.6s" repeatCount="indefinite" />
+        <animate attributeName="opacity" values="0.45; 0.2; 0.45" dur="4.6s" repeatCount="indefinite" />
+      </ellipse>
 
-        .tank-frame::before {
-          content: "";
-          position: absolute;
-          inset: 5px;
-          border-radius: 22px;
-          pointer-events: none;
-          z-index: 10;
-          border-top: 1.2px solid var(--gl-inset-rim);
-          border-left: 1.2px solid var(--gl-inset-rim);
-          border-right: 1px solid var(--gl-inset-rim);
-          border-bottom: 1.2px solid var(--gl-inset-rim);
-          box-shadow:
-            inset 3px 4px 8px var(--gl-inset-crease),
-            inset -2px -3px 6px var(--gl-inset-rim);
-        }
+      <text x="95" y="195" class="t-micro" opacity="0">0
+        <animate attributeName="y" values="195; 95" dur="3.6s" begin="0.2s" repeatCount="indefinite" />
+        <animate attributeName="opacity" values="0; 0.6; 0.4; 0" keyTimes="0; 0.2; 0.8; 1" dur="3.6s" begin="0.2s" repeatCount="indefinite" />
+      </text>
+      <text x="215" y="195" class="t-micro" opacity="0">1
+        <animate attributeName="y" values="195; 85" dur="3.8s" begin="1.4s" repeatCount="indefinite" />
+        <animate attributeName="opacity" values="0; 0.6; 0.4; 0" keyTimes="0; 0.2; 0.8; 1" dur="3.8s" begin="1.4s" repeatCount="indefinite" />
+      </text>
+      <text x="345" y="195" class="t-micro" opacity="0">0
+        <animate attributeName="y" values="195; 90" dur="3.4s" begin="2.3s" repeatCount="indefinite" />
+        <animate attributeName="opacity" values="0; 0.6; 0.4; 0" keyTimes="0; 0.2; 0.8; 1" dur="3.4s" begin="2.3s" repeatCount="indefinite" />
+      </text>
 
-        .liquid-fill {
-          position: absolute;
-          left: 5px;
-          right: 5px;
-          bottom: 5px;
-          border-radius: 0 0 22px 22px;
-          background:
-            radial-gradient(ellipse 65% 45% at 35% 42%, var(--liq-mint) 0%, transparent 72%),
-            linear-gradient(180deg, var(--liq-top) 0%, var(--liq-bot) 100%);
-          animation: waterLevelCycle 18s ease-in-out infinite;
-        }
+      <g opacity="0">
+        <animate attributeName="opacity" dur="18s" repeatCount="indefinite"
+          values="0; 1; 1; 1; 0; 0"
+          keyTimes="0; 0.03; 0.28; 0.94; 0.99; 1" />
+        <animateTransform attributeName="transform" type="translate" dur="18s" repeatCount="indefinite"
+          values="115 10; 115 112; 62 112; 62 112; 85 74; 105 68; 88 60; 95 45"
+          keyTimes="0; 0.05; 0.08; 0.25; 0.30; 0.55; 0.80; 1" />
+        <rect x="-26" y="-18" width="52" height="36" rx="18" ry="18" fill="url(#orbGrad)" stroke="var(--rim-col)" stroke-width="1" />
+        <text x="0" y="5" text-anchor="middle" class="t-font">[ 🦋 ]</text>
+      </g>
 
-        @keyframes waterLevelCycle {
-          0%, 5% { height: 32%; }
-          25%, 35% { height: 48%; }
-          58%, 68% { height: 62%; }
-          85%, 94% { height: 74%; }
-          100% { height: 32%; }
-        }
+      <g clip-path="url(#typeClip1)">
+        <text x="96" y="117" class="t-font">♡ ⇢ 🌱 ⇢ 💻 ⇢ 🪨 ⇢ ⚙️ ⇠💭</text>
+      </g>
 
-        .wave-track {
-          position: absolute;
-          left: 0;
-          top: -14px;
-          width: 200%;
-          height: 24px;
-          display: flex;
-          animation: waveScroll 4.5s linear infinite;
-        }
+      <g opacity="0">
+        <animate attributeName="opacity" dur="18s" repeatCount="indefinite"
+          values="0; 0; 1; 1; 1; 0; 0"
+          keyTimes="0; 0.31; 0.34; 0.58; 0.94; 0.99; 1" />
+        <animateTransform attributeName="transform" type="translate" dur="18s" repeatCount="indefinite"
+          values="190 10; 190 10; 190 102; 74 102; 74 102; 255 54; 270 48; 260 40"
+          keyTimes="0; 0.31; 0.35; 0.38; 0.56; 0.61; 0.82; 1" />
+        <rect x="-26" y="-18" width="52" height="36" rx="18" ry="18" fill="url(#orbGrad)" stroke="var(--rim-col)" stroke-width="1" />
+        <text x="0" y="5" text-anchor="middle" class="t-font">[ 🪞 ]</text>
+      </g>
 
-        .wave-track svg {
-          width: 50%;
-          height: 100%;
-          overflow: visible;
-        }
+      <g clip-path="url(#typeClip2)">
+        <text x="108" y="107" class="t-font">Wrang elin, a new nam. 🕯️</text>
+      </g>
 
-        @keyframes waveScroll {
-          0% { transform: translateX(0); }
-          100% { transform: translateX(-50%); }
-        }
+      <g clip-path="url(#typeClip3)">
+        <text x="230" y="128" text-anchor="middle" class="t-font">🎶 ···《The Sound of Silence》···</text>
+      </g>
+    </g>
 
-        .god-rays {
-          position: absolute;
-          inset: 0 -15%;
-          transform: skewX(-18deg);
-          background: linear-gradient(
-            90deg,
-            transparent 15%,
-            var(--caustic-net) 28%,
-            transparent 40%,
-            transparent 52%,
-            var(--caustic-net) 62%,
-            transparent 75%
-          );
-          opacity: 0.28;
-          animation: rayBreath 4s ease-in-out infinite alternate;
-        }
-
-        @keyframes rayBreath {
-          0% { opacity: 0.18; transform: skewX(-18deg) translateX(-6px); }
-          100% { opacity: 0.38; transform: skewX(-18deg) translateX(6px); }
-        }
-
-        .caustic-net {
-          position: absolute;
-          left: 4%;
-          right: 4%;
-          bottom: 2px;
-          height: 28px;
-          border-radius: 50%;
-          background:
-            radial-gradient(ellipse 30% 50% at 25% 70%, var(--caustic-net) 0%, transparent 75%),
-            radial-gradient(ellipse 35% 55% at 55% 75%, var(--caustic-net) 0%, transparent 75%),
-            radial-gradient(ellipse 28% 45% at 80% 68%, var(--caustic-net) 0%, transparent 75%);
-          opacity: 0.55;
-          animation: causticShift 3.5s ease-in-out infinite alternate;
-        }
-
-        @keyframes causticShift {
-          0% { transform: translateX(-5px) scaleX(0.96); opacity: 0.4; }
-          100% { transform: translateX(5px) scaleX(1.04); opacity: 0.7; }
-        }
-
-        .micro-bubble {
-          position: absolute;
-          bottom: 10px;
-          font-size: 11px;
-          color: var(--gl-txt);
-          text-shadow: 0 0 5px var(--celestial-glow);
-          opacity: 0;
-          animation: microRise 3.6s ease-in infinite;
-        }
-        .mb-1 { left: 18%; animation-delay: 0.2s; }
-        .mb-2 { left: 45%; animation-delay: 1.4s; }
-        .mb-3 { left: 72%; animation-delay: 2.5s; }
-        .mb-4 { left: 86%; animation-delay: 0.9s; }
-
-        @keyframes microRise {
-          0% { opacity: 0; transform: translateY(0) scale(0.8); }
-          20% { opacity: 0.55; }
-          80% { opacity: 0.45; transform: translateY(-85px) translateX(6px) scale(1); }
-          100% { opacity: 0; transform: translateY(-105px) translateX(-3px) scale(0.9); }
-        }
-
-        .stage {
-          position: absolute;
-          inset: 6px;
-          z-index: 5;
-        }
-
-        .bubble-orb {
-          display: inline-flex;
-          align-items: center;
-          justify-content: center;
-          height: 36px;
-          padding: 0 10px;
-          border-radius: 50% 48% 52% 48% / 48% 52% 48% 52%;
-          border: 1px solid var(--bubble-rim-edge);
-          background:
-            radial-gradient(circle at 30% 28%, var(--celestial-spec) 0%, transparent 45%),
-            conic-gradient(from 210deg at 50% 50%, var(--cmy-cyan), var(--cmy-magenta), var(--cmy-yellow), var(--cmy-cyan));
-          box-shadow:
-            inset 2px 2px 4px var(--celestial-spec),
-            0 2px 8px var(--celestial-glow);
-          color: var(--gl-txt);
-          font-size: 15px;
-          font-weight: 600;
-          white-space: nowrap;
-        }
-
-        .typing-text {
-          display: inline-block;
-          overflow: hidden;
-          white-space: nowrap;
-          color: var(--gl-txt);
-          text-shadow: 0 1px 2px var(--gl-txt-shadow);
-          font-size: 15.5px;
-          font-weight: 500;
-          letter-spacing: 0.3px;
-          margin-left: 8px;
-          border-right: 2px solid var(--gl-txt);
-          vertical-align: middle;
-        }
-
-        .actor-1 {
-          position: absolute;
-          left: 36px;
-          top: 96px;
-          display: flex;
-          align-items: center;
-          opacity: 0;
-          animation: act1Move 18s cubic-bezier(0.22, 1, 0.36, 1) infinite;
-        }
-
-        .actor-1 .typing-text {
-          max-width: 0;
-          animation: act1Type 18s steps(22, end) infinite;
-        }
-
-        @keyframes act1Move {
-          0% { opacity: 0; transform: translate(80px, -110px) scale(0.4); }
-          4% { opacity: 1; transform: translate(80px, 0px) scale(1.15, 0.85); }
-          6% { transform: translate(80px, -6px) scale(0.95, 1.05); }
-          8% { transform: translate(0px, 0px) scale(1); }
-          25% { transform: translate(0px, 0px) scale(1); }
-          29% { transform: translate(24px, -36px) scale(0.96); }
-          50% { transform: translate(45px, -42px) rotate(3deg); }
-          75% { transform: translate(28px, -50px) rotate(-2deg); opacity: 1; }
-          93% { transform: translate(35px, -56px); opacity: 1; }
-          98%, 100% { transform: translate(35px, -65px) scale(0.6); opacity: 0; }
-        }
-
-        @keyframes act1Type {
-          0%, 8% { max-width: 0; opacity: 0; border-right-color: transparent; }
-          9% { opacity: 1; border-right-color: var(--gl-txt); }
-          18% { max-width: 260px; opacity: 1; }
-          24% { max-width: 260px; opacity: 1; border-right-color: var(--gl-txt); }
-          27%, 100% { max-width: 0; opacity: 0; border-right-color: transparent; }
-        }
-
-        .actor-2 {
-          position: absolute;
-          left: 48px;
-          top: 86px;
-          display: flex;
-          align-items: center;
-          opacity: 0;
-          animation: act2Move 18s cubic-bezier(0.22, 1, 0.36, 1) infinite;
-        }
-
-        .actor-2 .typing-text {
-          max-width: 0;
-          animation: act2Type 18s steps(28, end) infinite;
-        }
-
-        @keyframes act2Move {
-          0%, 31% { opacity: 0; transform: translate(140px, -110px) scale(0.4); }
-          35% { opacity: 1; transform: translate(140px, 0px) scale(1.15, 0.85); }
-          38% { transform: translate(0px, 0px) scale(1); }
-          56% { transform: translate(0px, 0px) scale(1); }
-          60% { transform: translate(185px, -48px) scale(0.96); }
-          80% { transform: translate(200px, -54px) rotate(-3deg); opacity: 1; }
-          93% { transform: translate(190px, -62px); opacity: 1; }
-          98%, 100% { transform: translate(190px, -70px) scale(0.6); opacity: 0; }
-        }
-
-        @keyframes act2Type {
-          0%, 38% { max-width: 0; opacity: 0; border-right-color: transparent; }
-          39% { opacity: 1; border-right-color: var(--gl-txt); }
-          49% { max-width: 270px; opacity: 1; }
-          55% { max-width: 270px; opacity: 1; border-right-color: var(--gl-txt); }
-          58%, 100% { max-width: 0; opacity: 0; border-right-color: transparent; }
-        }
-
-        .actor-3 {
-          position: absolute;
-          left: 50%;
-          top: 112px;
-          transform: translateX(-50%);
-          opacity: 0;
-          animation: act3Move 18s ease-in-out infinite;
-        }
-
-        .actor-3 .typing-text {
-          margin-left: 0;
-          max-width: 0;
-          animation: act3Type 18s steps(30, end) infinite;
-        }
-
-        @keyframes act3Move {
-          0%, 63% { opacity: 0; transform: translate(-50%, 10px); }
-          66% { opacity: 1; transform: translate(-50%, 0px); }
-          88% { opacity: 1; transform: translate(-50%, -4px); }
-          95%, 100% { opacity: 0; transform: translate(-50%, -12px); }
-        }
-
-        @keyframes act3Type {
-          0%, 64% { max-width: 0; border-right-color: transparent; }
-          65% { border-right-color: var(--gl-txt); }
-          76% { max-width: 310px; }
-          88% { max-width: 310px; border-right-color: transparent; }
-          95%, 100% { max-width: 0; }
-        }
-      </style>
-
-      <div class="tank-frame">
-        <div class="liquid-fill">
-          <div class="wave-track">
-            <svg viewBox="0 0 440 24" preserveAspectRatio="none">
-              <path d="M 0 12 Q 110 4 220 12 T 440 12 L 440 24 L 0 24 Z" fill="var(--liq-top)" opacity="0.6" />
-              <path d="M 0 12 Q 110 4 220 12 T 440 12" fill="none" stroke="url(#waterlineStoryGrad)" stroke-width="1.6" />
-            </svg>
-            <svg viewBox="0 0 440 24" preserveAspectRatio="none">
-              <path d="M 0 12 Q 110 4 220 12 T 440 12 L 440 24 L 0 24 Z" fill="var(--liq-top)" opacity="0.6" />
-              <path d="M 0 12 Q 110 4 220 12 T 440 12" fill="none" stroke="url(#waterlineStoryGrad)" stroke-width="1.6" />
-            </svg>
-          </div>
-          <div class="god-rays"></div>
-          <div class="caustic-net"></div>
-          <span class="micro-bubble mb-1">0</span>
-          <span class="micro-bubble mb-2">1</span>
-          <span class="micro-bubble mb-3">0</span>
-          <span class="micro-bubble mb-4">1</span>
-        </div>
-
-        <div class="stage">
-          <div class="actor-1">
-            <div class="bubble-orb">[ 🦋 ]</div>
-            <div class="typing-text">♡ ⇢ 🌱 ⇢ 💻 ⇢ 🪨 ⇢ ⚙️ ⇠💭</div>
-          </div>
-
-          <div class="actor-2">
-            <div class="bubble-orb">[ 🪞 ]</div>
-            <div class="typing-text">Wrang elin, a new nam. 🕯️</div>
-          </div>
-
-          <div class="actor-3">
-            <div class="typing-text">🎶 ···《The Sound of Silence》···</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </foreignObject>
+    <rect x="15" y="15" width="430" height="190" rx="22" ry="22" fill="none" stroke="var(--rim-col)" stroke-width="1.2" opacity="0.88" />
+  </g>
 </svg>

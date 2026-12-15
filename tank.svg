@@ -1,64 +1,55 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 220" width="460" height="220">
   <defs>
     <style>
-      .t-wrap {
-        --bg-a: #ebf8ff;
-        --bg-b: #cdecfc;
-        --border-col: #badcf5;
-        --rim-col: #ffffff;
-        --liq-a: #e0f5fe;
-        --liq-b: #9bd6f0;
-        --wave-hi: #ffffff;
-        --wave-lo: #6cb4d8;
-        --txt-col: #162238;
-        --orb-a: #a5ebff;
-        --orb-b: #fbcfe8;
-        --caustic-col: #ffffff;
-      }
-      @media (prefers-color-scheme: dark) {
-        .t-wrap {
-          --bg-a: #0f172a;
-          --bg-b: #16284c;
-          --border-col: #7dd3fc;
-          --rim-col: #bae6fd;
-          --liq-a: #0c2340;
-          --liq-b: #134674;
-          --wave-hi: #7dd3fc;
-          --wave-lo: #2dd4bf;
-          --txt-col: #f1f5f9;
-          --orb-a: #38bdf8;
-          --orb-b: #c084fc;
-          --caustic-col: #00f0ff;
-        }
-      }
+      .mode-dark { display: none; }
       .t-font {
         font-family: ui-monospace, SFMono-Regular, "SF Pro Text", "PingFang TC", monospace;
         font-size: 15px;
         font-weight: 600;
-        fill: var(--txt-col);
+        fill: #162238;
       }
       .t-micro {
         font-family: ui-monospace, monospace;
         font-size: 11px;
-        fill: var(--txt-col);
+        fill: #2563eb;
+        opacity: 0.65;
+      }
+      @media (prefers-color-scheme: dark) {
+        .mode-light { display: none; }
+        .mode-dark { display: inline; }
+        .t-font { fill: #f1f5f9; }
+        .t-micro { fill: #7dd3fc; opacity: 0.75; }
       }
     </style>
 
-    <linearGradient id="tankGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="var(--bg-a)" stop-opacity="0.88" />
-      <stop offset="100%" stop-color="var(--bg-b)" stop-opacity="0.78" />
+    <linearGradient id="tankLight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.65" />
+      <stop offset="100%" stop-color="#bae6fd" stop-opacity="0.55" />
     </linearGradient>
-
-    <linearGradient id="liqGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="var(--liq-a)" stop-opacity="0.58" />
-      <stop offset="100%" stop-color="var(--liq-b)" stop-opacity="0.85" />
+    <linearGradient id="liqLight" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#bae6fd" stop-opacity="0.48" />
+      <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0.72" />
     </linearGradient>
-
-    <radialGradient id="orbGrad" cx="32%" cy="28%" r="68%">
+    <radialGradient id="orbLight" cx="32%" cy="28%" r="68%">
       <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95" />
-      <stop offset="48%" stop-color="var(--orb-a)" stop-opacity="0.45" />
-      <stop offset="85%" stop-color="var(--orb-b)" stop-opacity="0.52" />
-      <stop offset="100%" stop-color="var(--rim-col)" stop-opacity="0.85" />
+      <stop offset="50%" stop-color="#a5f3fc" stop-opacity="0.55" />
+      <stop offset="85%" stop-color="#fbcfe8" stop-opacity="0.5" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.9" />
+    </radialGradient>
+
+    <linearGradient id="tankDark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e3a5f" stop-opacity="0.42" />
+      <stop offset="100%" stop-color="#0f294a" stop-opacity="0.52" />
+    </linearGradient>
+    <linearGradient id="liqDark" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#0284c7" stop-opacity="0.48" />
+    </linearGradient>
+    <radialGradient id="orbDark" cx="32%" cy="28%" r="68%">
+      <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.92" />
+      <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.42" />
+      <stop offset="85%" stop-color="#c084fc" stop-opacity="0.42" />
+      <stop offset="100%" stop-color="#bae6fd" stop-opacity="0.85" />
     </radialGradient>
 
     <clipPath id="innerClip">
@@ -90,8 +81,9 @@
     </clipPath>
   </defs>
 
-  <g class="t-wrap">
-    <rect x="10" y="10" width="440" height="200" rx="28" ry="28" fill="url(#tankGrad)" stroke="var(--border-col)" stroke-width="1.5" />
+  <g>
+    <rect class="mode-light" x="10" y="10" width="440" height="200" rx="28" ry="28" fill="url(#tankLight)" stroke="#7dd3fc" stroke-width="1.5" />
+    <rect class="mode-dark" x="10" y="10" width="440" height="200" rx="28" ry="28" fill="url(#tankDark)" stroke="#7dd3fc" stroke-width="1.5" stroke-opacity="0.7" />
 
     <g clip-path="url(#innerClip)">
       <g>
@@ -102,32 +94,24 @@
         <g>
           <animateTransform attributeName="transform" type="translate" dur="4.2s" repeatCount="indefinite"
             values="0 0; -220 0" />
-          <path d="M 0 8 Q 55 0 110 8 T 220 8 T 330 8 T 440 8 T 550 8 T 660 8 L 660 220 L 0 220 Z" fill="url(#liqGrad)" />
-          <path d="M 0 8 Q 55 0 110 8 T 220 8 T 330 8 T 440 8 T 550 8 T 660 8" fill="none" stroke="var(--wave-hi)" stroke-width="1.8" opacity="0.9" />
-          <path d="M 0 11 Q 55 3 110 11 T 220 11 T 330 11 T 440 11 T 550 11 T 660 11" fill="none" stroke="var(--wave-lo)" stroke-width="1" opacity="0.6" />
+          <path class="mode-light" d="M 0 8 Q 55 0 110 8 T 220 8 T 330 8 T 440 8 T 550 8 T 660 8 L 660 220 L 0 220 Z" fill="url(#liqLight)" />
+          <path class="mode-dark" d="M 0 8 Q 55 0 110 8 T 220 8 T 330 8 T 440 8 T 550 8 T 660 8 L 660 220 L 0 220 Z" fill="url(#liqDark)" />
+          <path d="M 0 8 Q 55 0 110 8 T 220 8 T 330 8 T 440 8 T 550 8 T 660 8" fill="none" stroke="#ffffff" stroke-width="1.8" opacity="0.92" />
+          <path d="M 0 11 Q 55 3 110 11 T 220 11 T 330 11 T 440 11 T 550 11 T 660 11" fill="none" stroke="#38bdf8" stroke-width="1" opacity="0.65" />
         </g>
       </g>
 
-      <ellipse cx="140" cy="195" rx="52" ry="8" fill="var(--caustic-col)" opacity="0.35">
-        <animate attributeName="rx" values="46; 60; 46" dur="4s" repeatCount="indefinite" />
-        <animate attributeName="opacity" values="0.22; 0.48; 0.22" dur="4s" repeatCount="indefinite" />
-      </ellipse>
-      <ellipse cx="290" cy="196" rx="64" ry="9" fill="var(--caustic-col)" opacity="0.35">
-        <animate attributeName="rx" values="68; 50; 68" dur="4.6s" repeatCount="indefinite" />
-        <animate attributeName="opacity" values="0.45; 0.2; 0.45" dur="4.6s" repeatCount="indefinite" />
-      </ellipse>
-
       <text x="95" y="195" class="t-micro" opacity="0">0
         <animate attributeName="y" values="195; 95" dur="3.6s" begin="0.2s" repeatCount="indefinite" />
-        <animate attributeName="opacity" values="0; 0.6; 0.4; 0" keyTimes="0; 0.2; 0.8; 1" dur="3.6s" begin="0.2s" repeatCount="indefinite" />
+        <animate attributeName="opacity" values="0; 0.7; 0.4; 0" keyTimes="0; 0.2; 0.8; 1" dur="3.6s" begin="0.2s" repeatCount="indefinite" />
       </text>
       <text x="215" y="195" class="t-micro" opacity="0">1
         <animate attributeName="y" values="195; 85" dur="3.8s" begin="1.4s" repeatCount="indefinite" />
-        <animate attributeName="opacity" values="0; 0.6; 0.4; 0" keyTimes="0; 0.2; 0.8; 1" dur="3.8s" begin="1.4s" repeatCount="indefinite" />
+        <animate attributeName="opacity" values="0; 0.7; 0.4; 0" keyTimes="0; 0.2; 0.8; 1" dur="3.8s" begin="1.4s" repeatCount="indefinite" />
       </text>
       <text x="345" y="195" class="t-micro" opacity="0">0
         <animate attributeName="y" values="195; 90" dur="3.4s" begin="2.3s" repeatCount="indefinite" />
-        <animate attributeName="opacity" values="0; 0.6; 0.4; 0" keyTimes="0; 0.2; 0.8; 1" dur="3.4s" begin="2.3s" repeatCount="indefinite" />
+        <animate attributeName="opacity" values="0; 0.7; 0.4; 0" keyTimes="0; 0.2; 0.8; 1" dur="3.4s" begin="2.3s" repeatCount="indefinite" />
       </text>
 
       <g opacity="0">
@@ -137,7 +121,8 @@
         <animateTransform attributeName="transform" type="translate" dur="18s" repeatCount="indefinite"
           values="115 10; 115 112; 62 112; 62 112; 85 74; 105 68; 88 60; 95 45"
           keyTimes="0; 0.05; 0.08; 0.25; 0.30; 0.55; 0.80; 1" />
-        <rect x="-26" y="-18" width="52" height="36" rx="18" ry="18" fill="url(#orbGrad)" stroke="var(--rim-col)" stroke-width="1" />
+        <rect class="mode-light" x="-26" y="-18" width="52" height="36" rx="18" ry="18" fill="url(#orbLight)" stroke="#ffffff" stroke-width="1.2" />
+        <rect class="mode-dark" x="-26" y="-18" width="52" height="36" rx="18" ry="18" fill="url(#orbDark)" stroke="#bae6fd" stroke-width="1.2" />
         <text x="0" y="5" text-anchor="middle" class="t-font">[ 🦋 ]</text>
       </g>
 
@@ -152,7 +137,8 @@
         <animateTransform attributeName="transform" type="translate" dur="18s" repeatCount="indefinite"
           values="190 10; 190 10; 190 102; 74 102; 74 102; 255 54; 270 48; 260 40"
           keyTimes="0; 0.31; 0.35; 0.38; 0.56; 0.61; 0.82; 1" />
-        <rect x="-26" y="-18" width="52" height="36" rx="18" ry="18" fill="url(#orbGrad)" stroke="var(--rim-col)" stroke-width="1" />
+        <rect class="mode-light" x="-26" y="-18" width="52" height="36" rx="18" ry="18" fill="url(#orbLight)" stroke="#ffffff" stroke-width="1.2" />
+        <rect class="mode-dark" x="-26" y="-18" width="52" height="36" rx="18" ry="18" fill="url(#orbDark)" stroke="#bae6fd" stroke-width="1.2" />
         <text x="0" y="5" text-anchor="middle" class="t-font">[ 🪞 ]</text>
       </g>
 
@@ -165,6 +151,6 @@
       </g>
     </g>
 
-    <rect x="15" y="15" width="430" height="190" rx="22" ry="22" fill="none" stroke="var(--rim-col)" stroke-width="1.2" opacity="0.88" />
+    <rect x="15" y="15" width="430" height="190" rx="22" ry="22" fill="none" stroke="#ffffff" stroke-width="1.3" opacity="0.82" />
   </g>
 </svg>
